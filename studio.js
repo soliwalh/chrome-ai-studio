@@ -78,7 +78,12 @@
     const mode=byId("mode"), input=byId("input"), source=byId("source"), target=byId("target"), system=byId("system"), stream=byId("stream");
     const check=byId("check"), runButton=byId("run"), cancel=byId("cancel"), clear=byId("clear"), copy=byId("copy");
     const result=byId("result"), status=byId("status"), metrics=byId("metrics"), progress=byId("progress");
-    let controller=null, lastResult="", busy=false;
+    const candidatePath=byId("candidate-path"), candidateKind=byId("candidate-kind"), preimage=byId("preimage");
+    const exportButton=byId("export-candidate"),candidateStatus=byId("candidate-status");
+    let controller=null, lastResult="", lastCandidate=null, busy=false;
+    function updateExport(){
+        exportButton.disabled=busy||!lastCandidate||!root.M3Candidate||!candidatePath.value||!preimage.files?.length;
+    }
     for (const [key,name] of Object.entries(names)) {
         const presentApi=present(root,key), card=root.document.createElement("div");
         card.className="cap";card.dataset.available=presentApi?"yes":"no";
@@ -95,6 +100,7 @@
         busy=value;runButton.disabled=value;check.disabled=value;cancel.disabled=!controller;
         mode.disabled=value;source.disabled=value;target.disabled=value;system.disabled=value;stream.disabled=value;
         clear.disabled=value; input.disabled=value;
+        candidatePath.disabled=value;candidateKind.disabled=value;preimage.disabled=value;updateExport();
         for(const btn of root.document.querySelectorAll("[data-example]"))btn.disabled=value;
     }
     mode.addEventListener("change",changeMode);source.addEventListener("change",changeMode);target.addEventListener("change",changeMode);
@@ -108,7 +114,7 @@
         if(busy)return;const text=input.value;
         if(!text.trim()){status.textContent="Enter text first.";return;}
         if(!root.isSecureContext){status.textContent="Use HTTPS or localhost.";return;}
-        controller=new AbortController();setBusy(true);lastResult="";copy.disabled=true;result.textContent="";metrics.textContent="";
+        controller=new AbortController();lastCandidate=null;candidateStatus.textContent="Waiting for a completed response.";setBusy(true);lastResult="";copy.disabled=true;result.textContent="";metrics.textContent="";
         progress.hidden=true;status.textContent="Preparing local model…";
         const task={mode:mode.value,input:text,source:source.value,target:target.value,system:system.value,stream:stream.checked,signal:controller.signal};
         const response=await run(root,task,{
@@ -119,20 +125,38 @@
         controller=null;setBusy(false);progress.hidden=true;
         if(response.status==="ok"){
             lastResult=response.text;result.textContent=response.text;copy.disabled=!lastResult;
+            if(lastResult)lastCandidate=Object.freeze({mode:task.mode,input:task.input,system:task.system,source:task.source,target:task.target,text:response.text});
+            candidateStatus.textContent=lastCandidate?"Choose the original file and target label to export.":"No exportable text.";
+            updateExport();
             status.textContent="Completed on device.";
             metrics.textContent="Inference: "+response.elapsedMs+" ms · "+response.inputChars+" input characters · "+response.outputChars+" output characters";
         }else{
-            result.textContent="";status.textContent=response.message||({unsupported:"This browser does not expose the selected API.",unavailable:"Model unavailable on this device.",cancelled:"Cancelled.", "activation-required":"Model download requires a fresh user click. Try Run on device again."}[response.status]||"Local request unavailable.");
+            candidateStatus.textContent="No completed response to export.";result.textContent="";status.textContent=response.message||({unsupported:"This browser does not expose the selected API.",unavailable:"Model unavailable on this device.",cancelled:"Cancelled.", "activation-required":"Model download requires a fresh user click. Try Run on device again."}[response.status]||"Local request unavailable.");
         }
     });
     cancel.addEventListener("click",()=>controller?.abort());
     clear.addEventListener("click",()=>{
-        input.value="";lastResult="";result.textContent="Your response will appear here.";metrics.textContent="";copy.disabled=true;status.textContent="Cleared.";
+        input.value="";lastResult="";lastCandidate=null;preimage.value="";candidatePath.value="";candidateStatus.textContent="Complete a model request first.";updateExport();result.textContent="Your response will appear here.";metrics.textContent="";copy.disabled=true;status.textContent="Cleared.";
     });
     copy.addEventListener("click",async()=>{
         if(!lastResult)return;
         try{await root.navigator.clipboard.writeText(lastResult);status.textContent="Copied.";}
         catch{status.textContent="Clipboard unavailable; select and copy the response manually.";}
+    });
+    candidatePath.addEventListener("input",updateExport);preimage.addEventListener("change",updateExport);
+    exportButton.addEventListener("click",async()=>{
+        if(busy||!lastCandidate)return;
+        const file=preimage.files?.[0],path=candidatePath.value,kind=candidateKind.value,candidate=lastCandidate;
+        if(!file||file.size>root.M3Candidate.MAX_PREIMAGE){candidateStatus.textContent="Choose a file of at most 4 MiB.";return;}
+        setBusy(true);
+        try {
+            const manifest=await root.M3Candidate.createCandidate(root.crypto,candidate,await file.arrayBuffer(),path,kind);
+            const url=root.URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)+"\n"],{type:"application/json"}));
+            const anchor=root.document.createElement("a");anchor.href=url;anchor.download="model-candidate.json";
+            root.document.body.append(anchor);anchor.click();anchor.remove();root.setTimeout(()=>root.URL.revokeObjectURL(url),1000);
+            candidateStatus.textContent="Candidate download requested. Local integrity and build checks still required.";
+        } catch(error){candidateStatus.textContent=error instanceof Error?error.message:"Candidate export failed.";}
+        finally{setBusy(false);}
     });
     for(const btn of root.document.querySelectorAll("[data-example]"))btn.addEventListener("click",()=>{input.value=btn.dataset.example;input.focus();});
     changeMode();

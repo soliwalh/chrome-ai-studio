@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Chrome AI Studio · Local model playground</title>
 <link rel="stylesheet" href="./studio.css">
+<script src="./candidate-runner.js" defer></script>
 <script src="./studio.js" defer></script>
 </head>
 <body>
@@ -43,7 +44,19 @@
 <pre id="result" tabindex="0" aria-live="polite">Your response will appear here.</pre>
 <div class="metrics" id="metrics"></div>
 </section>
-<section class="note"><h2>Privacy and availability</h2><p>Text is kept in this page's memory and passed only to supported built-in browser APIs. The browser may download models or language packs. This application contains no cloud API keys, external scripts, analytics or prompt persistence. Clear removes the visible text; closing the page clears the in-memory session. Model output can be inaccurate.</p><p>Not all devices support all capabilities. Check <a href="https://developer.chrome.com/docs/ai/get-started" target="_blank" rel="noopener noreferrer">Chrome's official requirements</a> before testing.</p></section>
+<section class="note candidate" aria-label="Candidate export">
+<div class="output-header"><h2>Export model candidate</h2><span class="candidate-badge">MODEL_CANDIDATE</span></div>
+<p>Bind a completed response to the SHA-256 of a local preimage. Export is local, not an approval or a repository edit.</p>
+<div class="candidate-fields">
+<label for="candidate-path">Repository-relative target label<input id="candidate-path" type="text" maxlength="240" placeholder="src/Example.java" autocomplete="off"></label>
+<label for="candidate-kind">Candidate type<select id="candidate-kind"><option value="text_proposal">Text proposal</option><option value="unified_diff">Unified diff</option><option value="documentation">Documentation</option><option value="source_fragment">Source fragment</option><option value="diagnostic_summary">Diagnostic summary</option></select></label>
+</div>
+<label for="preimage">Choose original local file (up to 4 MiB)<input id="preimage" type="file"></label>
+<p class="muted">The file is hashed locally. Its bytes are not included; the downloaded JSON contains the generated response and hashes. Review model output before sharing it.</p>
+<button id="export-candidate" type="button" disabled>Download candidate JSON</button>
+<p id="candidate-status" role="status" aria-live="polite">Complete a model request first.</p>
+</section>
+<section class="note"><h2>Privacy and availability</h2><p>Text is kept in this page's memory and passed only to supported built-in browser APIs. The browser may download models or language packs. This application contains no cloud API keys, external scripts, analytics or prompt persistence. Clear removes the visible text and pending candidate; closing the page clears the in-memory session. Model output can be inaccurate.</p><p>Not all devices support all capabilities. Check <a href="https://developer.chrome.com/docs/ai/get-started" target="_blank" rel="noopener noreferrer">Chrome's official requirements</a> before testing.</p></section>
 </main>
 <footer>Independent demonstration · No Google or Chrome affiliation claimed.</footer>
 </body>

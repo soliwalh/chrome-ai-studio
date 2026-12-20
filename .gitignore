@@ -1,0 +1,6 @@
+/public/
+/.vercel/
+/.firebase/
+.firebaserc
+__pycache__/
+*.pyc

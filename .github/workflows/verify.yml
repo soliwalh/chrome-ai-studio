@@ -1,0 +1,50 @@
+name: Static studio verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve exact event source archive
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+          API_URL: ${{ github.api_url }}
+          GH_READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ || "$SOURCE_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SOURCE_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          curl --fail --silent --show-error --location --retry 2 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$API_URL/repos/$SOURCE_REPO/tarball/$SOURCE_SHA" -o "$RUNNER_TEMP/studio.tar.gz"
+          python3 - "$RUNNER_TEMP/studio.tar.gz" "$GITHUB_WORKSPACE" <<'PY'
+          import pathlib, shutil, sys, tarfile, tempfile
+          with tempfile.TemporaryDirectory() as temp:
+              with tarfile.open(sys.argv[1], "r:gz") as archive:
+                  archive.extractall(temp, filter="data")
+              roots = list(pathlib.Path(temp).iterdir())
+              if len(roots) != 1 or not (roots[0] / "index.html").is_file():
+                  raise SystemExit("Unexpected source archive")
+              shutil.copytree(roots[0], sys.argv[2], dirs_exist_ok=True)
+          PY
+      - name: Syntax, unit tests and staging
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=0
+          for js in studio.js candidate-runner.js sw.js; do node --check "$js" || failed=1; done
+          node --test studio.test.cjs candidate-runner.test.cjs || failed=1
+          python3 -m unittest discover -s tools -p 'test_*.py' || failed=1
+          python3 tools/stage_static.py --target github --out "$RUNNER_TEMP/studio-public" || failed=1
+          exit "$failed"
