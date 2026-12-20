@@ -16,3 +16,14 @@
   dependency-free browser demo purely for ceremony.
 - Record actual tool results and unresolved checks; do not infer success from
   document claims. No workflow credential or paid cloud service is required.
+
+## MOP-SCOPED-LLM-1
+
+Read [the scope-bounded LLM refinement invariant](docs/mop/MOP-SCOPED-LLM-1.md).
+Start from the smallest sound FILE, PACKAGE, MODULE, PROJECT or qualified
+RECIPE scope. Descend to class/method/atom when useful; fold independently
+qualified evidence back up. Escalate only on evidenced cross-scope needs.
+Retain bounded contract/input closure, SHA-256 preimages, candidate receipt,
+gate evidence and unresolved residue. Prefer qualified reusable recipes and
+mechanical tools over repeated model generation. Model output remains
+MODEL_CANDIDATE, self_certified=false; policy presence is not qualification.

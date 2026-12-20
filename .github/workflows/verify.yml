@@ -43,6 +43,7 @@ jobs:
         run: |
           set -uo pipefail
           failed=0
+          python3 tools/check_mop_scope_policy.py || failed=1
           for js in studio.js candidate-runner.js sw.js; do node --check "$js" || failed=1; done
           node --test studio.test.cjs candidate-runner.test.cjs || failed=1
           python3 -m unittest discover -s tools -p 'test_*.py' || failed=1
