@@ -124,3 +124,10 @@ documentation before using any account or deploying externally.
 - https://vercel.com/docs/project-configuration/vercel-json
 
 No hosting response header can establish the authority of generated output.
+
+## MOP scope receipt
+
+[Scope receipt workflow](docs/mop/SCOPE-RECEIPT-038.md) adds an optional
+local-only bounded preimage manifest around a detached JSON candidate.
+It shares the exact standard-library implementation with PlaceAtlas.
+All scope receipts remain unverified and never promote or apply output.
