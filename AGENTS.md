@@ -64,3 +64,25 @@ Deposit source, tests, redacted logs, docs, manifests and unresolved deltas in G
 Reusable prompt: Apply LDD to TASK. Discover existing contracts and callers/callees. Build a bounded top-down scaffold with explicit gaps. Use canonical CPU tools first. Implement one atom at a time, validate bottom-up, preserve behavior, record evidence and deposit all artifacts. Refine the process itself through tested recipes.
 
 <!-- END SYNEXIA-LDD-v0.1 -->
+
+<!-- SYNEXIA-FDD-LDD-1:begin -->
+## Connect FAQ-driven development (FDD) to log-driven scaffolding (LDD)
+
+For every project, turn each prompt, chat request or TODO into a stable FAQ ID
+with an owner, source revision, current answer or gap, existing solution,
+requirement, decision, positive test, refusal case and next evidence.
+Link design, implementation, tests, operational feedback and documentation
+to that ID. A changed answer or dependency reopens its affected callers,
+callees, tests and documents. Retain prior evidence and unresolved questions.
+
+Log entry and exit at each applicable boundary, from repository through
+project, module, package, file, class, function, imports and behavioral atoms.
+Give each method a self-contained contract covering what, how, why, inputs,
+outputs, errors, effects, cost, examples and dependencies. Mirror it in docs.
+Generate isolated stubs with tested recipes. Delegate to a qualified reference
+or fail explicitly. Preserve working behavior during atomization and patternization.
+Verify back up to dependent repositories using actual diff, lint, compile,
+test and runtime evidence. Keep missing gates open. Use MOP, M3 and CPULLM
+on CPU first. Redact private data. Logs describe observations. Summaries,
+stub executions and model output cannot approve a release.
+<!-- SYNEXIA-FDD-LDD-1:end -->
