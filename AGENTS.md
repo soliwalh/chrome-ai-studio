@@ -64,3 +64,9 @@ Deposit source, tests, redacted logs, docs, manifests and unresolved deltas in G
 Reusable prompt: Apply LDD to TASK. Discover existing contracts and callers/callees. Build a bounded top-down scaffold with explicit gaps. Use canonical CPU tools first. Implement one atom at a time, validate bottom-up, preserve behavior, record evidence and deposit all artifacts. Refine the process itself through tested recipes.
 
 <!-- END SYNEXIA-LDD-v0.1 -->
+
+
+<!-- M3-FAQDD-LDD:begin -->
+## Global owner invariant — M3-FAQDD + M3-LDD
+FAQ-Driven Development (FAQDD) treats FAQ as executable knowledge driving the product lifecycle, not retrospective documentation. Convert prompt/chat/TODO into traceable questions, answers, contracts, acceptance criteria and unresolved obligations. M3-LDD progressively scaffolds and instruments project/module/package/class/function/imports and caller/callee closure, then verifies and documents bottom-up. Reuse M3Scale, FLLDCIM, MOP, LSEM/DESM, ROP, templates, deterministic CPU tools and summarizers; CPU-LLM receives only typed residue. Preserve locked contracts, inventory before mutation, docs before code, parallel candidates and serial promotion, mandatory diff/lint/compile/test/runtime gates as applicable. Check both existing CI files that consume AGENTS.md; do not claim enforcement until executed. Apply across both accounts, all owned public/private repositories including M3JDK21 and donor forks, root/nested agent policies and future projects. Preserve upstream licensing and private evidence boundaries. Refine FAQDD/LDD using themselves. Deposit permitted artifacts in GitHub and Drive. Source authority: owner M3FAQDD.txt, M3LDD.txt and M3Scale v3.0 locked canon; expanded coding-agent/copy witnesses do not silently replace locked canon.
+<!-- M3-FAQDD-LDD:end -->
