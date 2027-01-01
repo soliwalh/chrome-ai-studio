@@ -97,3 +97,25 @@ and reviewed gate evidence must establish each real execution. Adopt this in
 new repositories before candidate-generating work. Keep independently
 versioned project contracts and build systems; do not introduce a toolchain
 solely to satisfy a documentation rule.
+
+## Progressive continuity across work sessions
+
+Use the existing owner, requirement IDs and ledger. Work from the latest
+reviewed checkpoint: exact baseline, eligible evidence, unresolved gates and
+the next smallest useful operation. If an exact successful result already
+covers the same inputs, contract, tool and gate versions, link it instead of
+rerunning it. If any of those drift, retain the old evidence as historical
+and replay only the affected closure.
+
+For research, designs, code, tests, generated assets and claims, add a
+parent-linked evidence record in the current project system rather than another
+parallel history. Record the new delta or refusal, who or what can verify it,
+and what would let the next pass continue. Reversible, in-scope work proceeds
+without per-step approval; stop at a material scope decision, rights or
+privacy uncertainty, a required approval, or a genuine environment blocker.
+No model response, local fixture, document or logged checkpoint overrides a
+release, publication or runtime gate.
+
+Here, continuity applies to the maintainer workflow only. It does not permit
+saving prompts or inference output, adding telemetry, or writing repositories
+from the browser. Public receipts use public-safe synthetic fixtures only.

@@ -1,4 +1,21 @@
+# Start here: M3 and MOP in one page (owner, 2026-12-20)
+<!-- MOP-SIMPLE-CORE-PREAMBLE-2026-12-20-1 -->
+<!-- MOP-ONE-SCOPE-PER-LLM-PASS-2026-12-20-1 -->
+<!-- MOP-STUB-LOG-FILL-2026-12-20-1 -->
+<!-- MOP-LOCAL-CHROME-LLM-2026-12-20-1 -->
+<!-- MOP-EASE-RECORD-2026-12-20-1 -->
+
+1. Pick one file, package, module, project or recipe per pass. Keep its parent contract fixed. Link each request or FAQ to an owner, an expected answer, a counterexample and an acceptance test.
+2. Record source, dependency and configuration hashes. Reuse earlier results only when their inputs match. Preserve local instructions, licenses, history and release gates.
+3. Use CPU tools and existing recipes first. Use an authorized local model only for unresolved questions. Model answers require independent verification.
+4. For missing behavior, scaffold in a fixture. Record WHAT, HOW, WHY, IN, OUT, EFFECTS, COST and EXAMPLES. Capture bounded, redacted entry, return and failure events. Preserve caller and callee contracts.
+5. Check diff, lint, compile, tests and runtime independently. Mark each gate PASS, FAIL or NOT_RUN. Keep every failure and reopen dependent tests and documentation. Widen only after required child gates pass.
+6. Turn recurring repairs into tested recipes. Run them twice to check stability. Prepare candidates in parallel and use a single writer. Record what made the process easier and preserve that evidence.
+
 # Chrome AI Studio invariants
+
+**LDD (SYNEXIA-LDD-PROGRESSIVE-SCAFFOLDING-1):** Start from a chat prompt or TODO as a candidate, not an approved contract. Seal the public contract and scope, scaffold top-down (repository → project → module → package → file → class → method; inventory imports and caller/callee edges), and log each down/up review handoff and bounded observed behavior. Atomize and patternize only when behavior, effects and public interfaces are preserved. Fold code and docs upward after independent diff, lint, compile, tests and runtime checks; missing evidence stays NOT_RUN. Keep raw logs and exact source pins; MOP/M3 and CPULLM summaries are navigation only. No stub, summary, unchecked dependency or model output can approve promotion. This applies to repository, nested project and agent guidance without overriding stricter rules.
+
 
 - All model outputs remain MODEL_CANDIDATE, self_certified false. Neither a
   browser-generated hash nor a hosting header nor a verifier receipt proves
@@ -50,7 +67,7 @@ Apply LDD across all owned accounts, repositories, projects, agents, code, tests
 
 ## Owner invariant — SYNEXIA-LDD-1 (2026-12-24)
 <!-- SYNEXIA-LDD-1 -->
-Apply [Log-Driven Scaffolding Development](https://github.com/hsoliwal/com.synexia/blob/e3cbb518d372899a38ab4ac8ff690f38965e483c/docs/M3-SCALE/invariants/SYNEXIA-LDD-1.md) to code, tests, documentation and research. Chat/TODO -> pinned contract -> top-down scaffold and structured logs -> CPU-first M3/MOP extraction and bounded CPULLM residual -> one atom recipe -> independent gates -> bottom-up caller/dependency closure -> evidence ledger and next TODO. Preserve behavior, existing gates, rights and local policy; never fake stub success or log secrets. Summaries are context only; missing evidence HOLD. Policy installation is not executed compliance.
+Apply Log-Driven Scaffolding Development (see the owner-approved invariant below) to code, tests, documentation and research. Chat/TODO -> pinned contract -> top-down scaffold and structured logs -> CPU-first M3/MOP extraction and bounded CPULLM residual -> one atom recipe -> independent gates -> bottom-up caller/dependency closure -> evidence ledger and next TODO. Preserve behavior, existing gates, rights and local policy; never fake stub success or log secrets. Summaries are context only; missing evidence HOLD. Policy installation is not executed compliance.
 
 <!-- SYNEXIA-LDD-v0.1 -->
 # Synexia LDD — Log-Driven Scaffolding Development v0.1
@@ -72,5 +89,61 @@ FAQ-Driven Development (FAQDD) treats FAQ as executable knowledge driving the pr
 <!-- M3-FAQDD-LDD:end -->
 
 
+<!-- M3-DCD-LDD-1:2026-12-26 -->
+## Cross-project donor-first and debug-log development invariant
+Applies to all bugs, docs, proposals, enhancements, refactors, requirements, tests and module/process changes. First reconcile pinned qualified donors and existing recipes; reuse, compose, bridge, adapt or fork before novel implementation. Follow Project->Module->Package->Class->Method->caller/callee drill-down and bottom-up independent gates. Scaffold typed WHAT/HOW/WHY/INPUT/OUTPUT/EFFECTS/COST/EXAMPLES contracts with correlation-bound structured debug logs; localize the earliest good/bad trace divergence. CPU deterministic M3/MOP/Luhn/Sumy first; bounded untrusted CpuLLM only for typed residue. Never classify NOT_RUN or missing logs as PASS, never weaken tests or leak private inputs. Preserve licenses, source/binary/behavior, upstream contracts and nested stricter policies. Maven-first, OpenAPI-first only for established HTTP bindings, FAQDD/LDD evidence and reusable recipes, independent verification, GitHub+Drive receipts; no archives. Canonical: owner-controlled M3-DCD-LDD-1 specification (use an authorized local copy where provided). Policy presence is not implementation proof.
+<!-- /M3-DCD-LDD-1:2026-12-26 -->
+
+<!-- BEGIN SYNEXIA-LDD-INVARIANT-1 -->
+## Owner invariant — LDD: Log-Driven Scaffolding Development (2026-12-24)
+
+LDD is mandatory for new development, repair, atomization and patternization, in addition to existing M3/MOP, recipe-first, consolidation-first and acceptance rules. It applies to human and agent work. A chat prompt, TODO, issue or accepted FAQ is a work input, not evidence of an implemented contract.
+
+1. **Establish the truth first.** Pin the source revision, prompt/TODO identity, scope, existing tests, contracts, callers/callees and known gaps. Document the business intent, interface, inputs/outputs, exceptions, effects, state/lifetime, cost and examples; mark unknowns, conflicts and assumptions explicitly. No invented behavior or automatic promotion of model output.
+2. **Drill down progressively:** repository → project → module → package → file → class → function/method → imports, dependencies and atoms. Record each scope's owner, parent, requirements and source evidence. Resolve imports, symbol bindings, call boundaries and dependencies with the compiler/AST/LST, not text guesses. Scaffold from the top down in an isolated candidate/fixture; each unresolved body remains a conspicuous failing stub, never a fake successful production implementation.
+3. **Log at each boundary, down and up.** All new scaffolds and changed method boundaries require structured entry/exit/failure evidence with stable scope/call/parent IDs, source revision, phase and outcome. Use the project's logging/tracing facility, bounded diagnostics and redaction; never log raw secrets, personal data or arbitrary argument/result payloads. Instrumentation must preserve semantics, performance budgets, exceptions, ordering and lifetime; no logging-induced behavior changes. Logs establish observed facts only; missing observations are UNKNOWN, not proof of correctness or absence.
+4. **Make each unit self-sufficient within its contract:** document caller/callee obligations, inputs, outputs, pre/postconditions, effects, errors, dependency ownership, concurrency and examples; atomize cohesive internal logic and patternize repeated structures through qualified, reusable recipes. Preserve external signatures, public contract and behavior unless separately approved. Tests for reusable recipes and retained counterexamples are mandatory; no unresolved stubs in delivered production paths.
+5. **Drill up and reconcile:** atom/method → class/file → package → module → project → repository (and consuming repositories). Keep linked documentation synchronized in both directions. Verify caller/callee and dependency closure and run diff, lint, compile, regression tests and runtime gates as applicable. Record PASS/FAIL/NOT_RUN independently; do not report an unrun gate as pass. No widening or promotion while a required child gate fails or is unrun; retain all failures and residuals.
+6. **CPU-first evidence and refinement:** use the existing MOP/M3 orchestration, build-log signals and CPULLM extractive/hierarchical/Luhn summarizers where available, pinned to input/tool revisions. Keep byte/hash-indexed sources, diagnostics, coverage/residuals and append-only receipts. Summary and LLM results are candidates, never acceptance evidence on their own. Reuse exact-input receipts, refine recipes/tools from verified failures, and require deterministic replay/idempotence where applicable.
+7. **Delivery:** keep scoped, additive changes and preserve existing instruction files and contracts. No force-push, rebase or squash of protected append-only development history. Reconcile with the canonical owner before publishing reusable recipes/tools; product repositories receive qualified outputs, not unverified donor code. If shared tools or gates are unavailable, record the limitation and keep work unqualified.
+
+This invariant governs implementation and documentation; it does not supersede stricter safety, privacy, licensing, repository-specific constraints or required approval gates.
+<!-- END SYNEXIA-LDD-INVARIANT-1 -->
+
+<!-- SYNEXIA-LDD-2026-12-24:BEGIN -->
+## Mandatory LDD — Log-Driven Scaffolding Development
+
+Applies to every task, repository, project and agent, including a natural-language chat prompt or TODO. Reconcile existing work and pin the contract, source, task and applicable rules first. LDD extends the existing M3/MOP stub-log-fill invariant (SYNEXIA-MOP-STUB-LOG-FILL-1); it does not replace existing laws.
+
+- **Drill down:** repository → project → module → package → file → class → function/method → resolved imports, symbols and caller/callee contracts. Scaffold progressively and add structured entry/exit/error/effect evidence and documentation at each level, without changing existing signatures or behavior. Atomize and patternize through tested recipes. A new unimplemented stub must fail explicitly; never return fabricated success.
+- **Drill up:** verify the leaf and its real callers/callees, then reconcile file → package → module → project → repository and cross-repository consumers. Update documentation and traceable summaries at every boundary. Never widen or promote over failed, missing, stale or untested required evidence.
+- Each method packet is self-sufficient: identity, WHAT/HOW/WHY/IN/OUT/EFFECTS/COST/EXAMPLES, contract, resolved dependencies, caller assumptions, behavioral evidence, gate requirements and unknowns; one bounded unit per pass. Reuse MOP/M3 CPU-first tools (BLLSE, CAESAR, lexical/AST signals, regex and CPULLM/Luhn summarizers); local model for typed residue only.
+- Logs are observations, not proof. Preserve original evidence and source hashes; use digests/redaction, bounded capture and test-only scaffolding; never ship instrumentation or stubs in product postimages. Model outputs remain candidates; promote through tested recipe fixed point and independent diff → lint → compile → tests → runtime gates, with NOT_RUN distinct from PASS and FAIL.
+- Retain append-only source-pinned receipts, counterexamples and reviewed improvements to the process. Preserve repository-specific rules, licensing, ownership, single-writer leases, NRD and product/convergence boundaries. No history rewrite. Policy presence does not certify execution.
+
+Canonical owner: Synexia, SYNEXIA-MOP-STUB-LOG-FILL-1, LDD extension dated 2026-12-24. This portable rule is binding even when private canonical files are inaccessible.
+<!-- SYNEXIA-LDD-2026-12-24:END -->
+
+## M3-ADDITIVE-SDK-SURFACE-1
+
+Read [the candidate surface contract](scaffolds/builtin-ai-candidate-20261223/README.md). Preserve existing behavior and
+licenses, and expand documented public SDK/API capabilities additively through
+optional typed ports. Each unimplemented method must attempt one structured
+sanitized log identifying WHAT, HOW, WHY, IN, OUT, EFFECTS, COST, EXAMPLES,
+provider source, stable leaf ID and next work; then explicitly reject the call.
+Do not log actual sensitive arguments or fabricate provider success. Keep declared
+contracts, observed stub refusal and real provider acceptance separate. Qualify
+one leaf at a time through the existing MOP recipe and ordered verification gates.
+Inventory the actual AGENTS-consuming CI paths; preserve both when present, and
+record missing, skipped, or unrun gates explicitly. Policy presence is not proof.
+## M3-MOP-BUGFIX-1
+
+Apply this rule to every bug in this project and its subprojects. Keep stricter local rules in force.
+
+1. Give the prompt, TODO or FAQ a stable ID. Pin the source, expected contract and smallest failing example. Reproduce the failure before editing code.
+2. Use M3 and typed MOP packets to trace the affected files, imports, callers, callees and effects. Use compiler or AST evidence for meaning. Run CPU tools first, including Luhn, Sumy and CPULLM where available. Treat summaries as leads and send only unresolved, redacted questions to a model.
+3. Use log-driven scaffolding to track entry, exit and failure down to the affected atom. Preserve working behavior, public contracts, diagnostics and tests. Keep stubs isolated. Repair repeated defects through a tested recipe and check that a second pass changes nothing.
+4. Replay the failing example and affected dependents. Verify each level back up through the project. Record diff, lint, compile, test and runtime results separately. Keep failed, skipped and unrun gates visible. Reopen dependent documentation and tests when a contract changes.
+5. Record source, tool and configuration identities, outcomes and remaining work. Refine the recipe using retained counterexamples. Deposit permitted changes, tests and evidence in GitHub and the authorized Google Drive location. Keep private evidence out of public repositories.
 ## SYNEXIA-LDD-1 — consolidation-first universal development
 Apply to every module and nested scope, including bugs, docs, proposals, enhancements and process improvements. Discover and qualify existing internal/external donors before new implementation; prefer reuse, fork/customize, bridge and composition. Use typed fail-closed scaffolds and structured debug probes, expected/observed contract evidence, progressive drill-down and reverse-consumer drill-up. Use existing M3/MOP, deterministic CPU tools and source-bound summarizers before bounded CpuLLM residual inference. Preserve contracts, rights, privacy and independent RED/GREEN gates; refine existing Maven recipes and processors rather than duplicate them. Deposit permitted artifacts and receipts in GitHub and approved Drive custody. Policy installation is not execution; missing evidence stays HOLD/NOT_RUN. Nested policies inherit this rule and retain stricter constraints.
