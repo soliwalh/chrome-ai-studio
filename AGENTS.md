@@ -109,3 +109,16 @@ Applies to every task, repository, project and agent, including a natural-langua
 
 Canonical owner: Synexia, SYNEXIA-MOP-STUB-LOG-FILL-1, LDD extension dated 2026-12-24. This portable rule is binding even when private canonical files are inaccessible.
 <!-- SYNEXIA-LDD-2026-12-24:END -->
+
+## M3-ADDITIVE-SDK-SURFACE-1
+
+Read [the candidate surface contract](scaffolds/builtin-ai-candidate-20261223/README.md). Preserve existing behavior and
+licenses, and expand documented public SDK/API capabilities additively through
+optional typed ports. Each unimplemented method must attempt one structured
+sanitized log identifying WHAT, HOW, WHY, IN, OUT, EFFECTS, COST, EXAMPLES,
+provider source, stable leaf ID and next work; then explicitly reject the call.
+Do not log actual sensitive arguments or fabricate provider success. Keep declared
+contracts, observed stub refusal and real provider acceptance separate. Qualify
+one leaf at a time through the existing MOP recipe and ordered verification gates.
+Inventory the actual AGENTS-consuming CI paths; preserve both when present, and
+record missing, skipped, or unrun gates explicitly. Policy presence is not proof.
